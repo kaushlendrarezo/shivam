@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ShivamTest">
+  <listeners>
+    <listener class-name="com.shivamtest.listeners.TestListener"/>
+  </listeners>
+  <test name="SauceDemo regression suite">
+    <classes>
+      <class name="com.shivamtest.tests.LoginTest"/>
+      <class name="com.shivamtest.tests.LoginFlowTest"/>
+      <class name="com.shivamtest.tests.InventoryTest"/>
+      <class name="com.shivamtest.tests.CartTest"/>
+      <class name="com.shivamtest.tests.CheckoutTest"/>
+    </classes>
+  </test>
+</suite>
