@@ -1,5 +1,6 @@
 package com.shivamtest.pages;
 
+import com.shivamtest.utils.WaitUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -15,14 +16,15 @@ public class ProductDetailsPage {
     }
 
     public String getName() {
-        return driver.findElement(NAME).getText();
+        return WaitUtils.visible(driver, NAME).getText();
     }
 
     public String getPrice() {
-        return driver.findElement(PRICE).getText();
+        return WaitUtils.visible(driver, PRICE).getText();
     }
 
     public void backToProducts() {
-        driver.findElement(BACK_BUTTON).click();
+        WaitUtils.click(driver, BACK_BUTTON);
+        WaitUtils.visible(driver, By.className("title"));
     }
 }

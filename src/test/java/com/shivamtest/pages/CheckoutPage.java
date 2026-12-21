@@ -1,5 +1,6 @@
 package com.shivamtest.pages;
 
+import com.shivamtest.utils.WaitUtils;
 import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -18,6 +19,7 @@ public class CheckoutPage {
     private static final By TOTAL = By.className("summary_total_label");
     private static final By COMPLETE_HEADER = By.className("complete-header");
     private static final By BACK_HOME = By.id("back-to-products");
+    private static final By INVENTORY_ITEM = By.className("inventory_item");
 
     private final WebDriver driver;
 
@@ -26,23 +28,26 @@ public class CheckoutPage {
     }
 
     public void enterCustomerInformation(String firstName, String lastName, String postalCode) {
-        driver.findElement(FIRST_NAME).clear();
+        WaitUtils.visible(driver, FIRST_NAME).clear();
         driver.findElement(FIRST_NAME).sendKeys(firstName);
-        driver.findElement(LAST_NAME).clear();
+        WaitUtils.visible(driver, LAST_NAME).clear();
         driver.findElement(LAST_NAME).sendKeys(lastName);
-        driver.findElement(POSTAL_CODE).clear();
+        WaitUtils.visible(driver, POSTAL_CODE).clear();
         driver.findElement(POSTAL_CODE).sendKeys(postalCode);
     }
 
     public void continueCheckout() {
-        driver.findElement(CONTINUE).click();
+        String previousUrl = driver.getCurrentUrl();
+        WaitUtils.click(driver, CONTINUE);
+        WaitUtils.urlChangesOrVisible(driver, previousUrl, ERROR);
     }
 
     public String getErrorMessage() {
-        return driver.findElement(ERROR).getText();
+        return WaitUtils.visible(driver, ERROR).getText();
     }
 
     public List<String> getItemNames() {
+        WaitUtils.visible(driver, ITEM_NAMES);
         return driver.findElements(ITEM_NAMES).stream().map(element -> element.getText()).toList();
     }
 
@@ -59,23 +64,28 @@ public class CheckoutPage {
     }
 
     public void finishOrder() {
-        driver.findElement(FINISH).click();
+        WaitUtils.click(driver, FINISH);
+        WaitUtils.visible(driver, COMPLETE_HEADER);
     }
 
     public String getCompletionMessage() {
-        return driver.findElement(COMPLETE_HEADER).getText();
+        return WaitUtils.visible(driver, COMPLETE_HEADER).getText();
     }
 
     public void cancel() {
-        driver.findElement(CANCEL).click();
+        String previousUrl = driver.getCurrentUrl();
+        WaitUtils.click(driver, CANCEL);
+        WaitUtils.urlChanges(driver, previousUrl);
     }
 
     public void backHome() {
-        driver.findElement(BACK_HOME).click();
+        WaitUtils.click(driver, BACK_HOME);
+        WaitUtils.urlEndsWith(driver, "/inventory.html");
+        WaitUtils.visible(driver, INVENTORY_ITEM);
     }
 
     private double amount(By locator) {
-        String text = driver.findElement(locator).getText();
+        String text = WaitUtils.visible(driver, locator).getText();
         return Double.parseDouble(text.replaceAll("[^0-9.]", ""));
     }
 }
